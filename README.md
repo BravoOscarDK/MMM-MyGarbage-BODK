@@ -148,3 +148,7 @@ Automated tests do not establish hardware compatibility. Verify the module on yo
 ## License
 
 MIT. See [LICENSE](LICENSE) for license terms and attribution.
+
+## Credits
+
+Harm Tilburgs (htilburgs) created the original MMM-MyGarbage. BODK maintains this adaptation.
