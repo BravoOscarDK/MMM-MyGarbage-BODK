@@ -66,7 +66,7 @@ Date labels follow this module's `language` option, which defaults to `"en"`. Us
 
 ### Collection schedule
 
-Edit `garbage_schedule.csv` in the module directory. Use commas as separators and keep these column names:
+Create `garbage_schedule.csv` in the module directory or let MMM-MyGarbageDate-BODK generate it. Git ignores this local file. Use commas as separators and keep these column names:
 
 ```csv
 WeekStarting,Farligt,Have,Stor,Pap,Papir,Plast,Drikke,Glas,Metal,Rest,Mad
@@ -121,6 +121,20 @@ Unsupported languages fall back to English. Custom labels, device names and upst
 German (`de`), Swedish (`sv`) and Dutch (`nl`) collection translations are also supported. The pictograms contain original Danish labels; CSV column names and image filenames remain unchanged for compatibility.
 
 ## Updating
+
+**One-time migration for older installations:** The update that stops tracking `garbage_schedule.csv` can remove an unchanged copy or be blocked by local edits. If `git ls-files -- garbage_schedule.csv` lists the file, pause any schedule generator and run the following from the module directory. The backup stays in your home directory even if the pull fails.
+
+```sh
+backup=$(mktemp "$HOME/garbage_schedule.XXXXXX") &&
+  cp garbage_schedule.csv "$backup" &&
+  echo "Backup: $backup" &&
+  git restore -- garbage_schedule.csv && {
+    git pull --ff-only
+    cp "$backup" garbage_schedule.csv
+  }
+```
+
+Verify the restored schedule before resuming the generator. After a successful migration, run `npm install` and restart MagicMirror².
 
 For an installation created with `git clone`:
 
